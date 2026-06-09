@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MHA→MLA Merging：Related Work 与创新点可视化</title>
+  <style>
+    :root{--bg:#070a12;--panel:#0f172acc;--panel2:#111827;--text:#e5e7eb;--muted:#9ca3af;--line:#334155;--cyan:#22d3ee;--blue:#60a5fa;--purple:#a78bfa;--pink:#f472b6;--green:#34d399;--yellow:#fbbf24;--orange:#fb923c;--red:#fb7185;--radius:24px;--shadow:0 28px 80px rgba(0,0,0,.45)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:radial-gradient(circle at 5% -5%,rgba(34,211,238,.22),transparent 35%),radial-gradient(circle at 90% 8%,rgba(167,139,250,.20),transparent 32%),radial-gradient(circle at 60% 65%,rgba(52,211,153,.10),transparent 34%),linear-gradient(180deg,#050814,#0a1020 48%,#050710);min-height:100vh}.wrap{max-width:1320px;margin:auto;padding:40px 24px 76px}.hero{position:relative;overflow:hidden;border:1px solid rgba(148,163,184,.22);border-radius:34px;padding:46px;background:linear-gradient(135deg,rgba(15,23,42,.94),rgba(17,24,39,.68));box-shadow:var(--shadow)}.hero:before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 80% 0%,rgba(34,211,238,.18),transparent 38%),radial-gradient(circle at 20% 100%,rgba(244,114,182,.13),transparent 38%);pointer-events:none}.hero>*{position:relative}.kicker{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(96,165,250,.36);background:rgba(30,64,175,.18);padding:8px 12px;border-radius:999px;color:#bfdbfe;font-size:13px;font-weight:800;letter-spacing:.04em}h1{font-size:clamp(34px,5.4vw,68px);line-height:1.02;letter-spacing:-.06em;margin:22px 0 16px}.grad{background:linear-gradient(90deg,#bfdbfe,#67e8f9,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{max-width:980px;color:#cbd5e1;line-height:1.75;font-size:19px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.chip{border:1px solid rgba(148,163,184,.22);background:rgba(2,6,23,.45);padding:9px 12px;border-radius:999px;color:#dbeafe;font-size:13px}.nav{position:sticky;top:0;z-index:10;margin:24px -24px 34px;padding:12px 24px;display:flex;gap:10px;overflow:auto;background:rgba(7,10,18,.75);backdrop-filter:blur(16px);border-bottom:1px solid rgba(148,163,184,.14)}.nav a{white-space:nowrap;text-decoration:none;color:#cbd5e1;border:1px solid rgba(148,163,184,.18);border-radius:999px;padding:9px 12px;background:rgba(15,23,42,.55);font-size:13px}.nav a:hover{color:white;border-color:rgba(34,211,238,.6)}section{margin-top:36px}.title{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}h2{margin:0;font-size:31px;letter-spacing:-.035em}.hint{color:var(--muted);max-width:620px;line-height:1.6;font-size:14px}.grid{display:grid;gap:18px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{position:relative;overflow:hidden;border:1px solid rgba(148,163,184,.18);border-radius:var(--radius);background:linear-gradient(180deg,rgba(15,23,42,.80),rgba(2,6,23,.62));padding:22px;box-shadow:0 18px 55px rgba(0,0,0,.22)}.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 0%,var(--glow,rgba(96,165,250,.15)),transparent 48%);pointer-events:none}.card>*{position:relative}.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;color:#07111f;background:var(--badge,#93c5fd);padding:6px 9px;border-radius:999px;margin-bottom:12px}.card h3{font-size:20px;margin:0 0 10px;letter-spacing:-.02em}.card p{margin:0;color:#cbd5e1;line-height:1.65;font-size:15px}.eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#e0f2fe;background:rgba(15,23,42,.74);border:1px solid rgba(125,211,252,.17);padding:12px;border-radius:15px;margin-top:14px;font-size:13px;line-height:1.65;overflow:auto}.mini{font-size:13px;color:#94a3b8;line-height:1.55;margin-top:12px}.matrix{display:grid;grid-template-columns:1.1fr 1.05fr 1.35fr .9fr;border:1px solid rgba(148,163,184,.22);border-radius:24px;overflow:hidden;background:rgba(15,23,42,.54)}.matrix div{padding:15px;border-right:1px solid rgba(148,163,184,.14);border-bottom:1px solid rgba(148,163,184,.14);line-height:1.55;font-size:14px}.matrix .head{font-weight:950;color:white;background:rgba(30,41,59,.9)}.yes{color:#bfdbfe}.new{color:#bbf7d0}.role{color:#fde68a;font-weight:800}.diagram{border:1px solid rgba(148,163,184,.18);border-radius:28px;background:rgba(2,6,23,.48);padding:18px;min-height:430px;overflow:hidden}svg{width:100%;height:100%;min-height:390px}.lane{display:grid;grid-template-columns:1fr 70px 1fr;gap:14px;align-items:stretch}.arrow{display:grid;place-items:center;color:#67e8f9;font-size:34px;text-shadow:0 0 20px rgba(34,211,238,.6)}.paper{border-left:4px solid var(--blue);padding-left:14px}.paper b{color:white}.paper span{color:#94a3b8;font-size:13px}.innovation{border:1px solid rgba(52,211,153,.28);background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(59,130,246,.10),rgba(167,139,250,.10));border-radius:30px;padding:26px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{position:relative;min-height:176px;border:1px solid rgba(148,163,184,.18);border-radius:22px;background:rgba(15,23,42,.76);padding:18px}.num{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#67e8f9,#a78bfa);color:#020617;font-weight:950;margin-bottom:12px}.step h3{font-size:16px;margin:0 0 8px}.step p{font-size:13px;line-height:1.55;color:#cbd5e1;margin:0}.callout{border-left:4px solid var(--cyan);background:rgba(8,145,178,.12);padding:18px 20px;border-radius:16px;color:#dff9ff;line-height:1.75}.footer{text-align:center;color:#94a3b8;margin-top:34px;font-size:13px}@media(max-width:1050px){.two,.three,.four,.steps,.lane{grid-template-columns:1fr}.matrix{grid-template-columns:1fr}.matrix .head{display:none}.arrow{transform:rotate(90deg)}.hero{padding:30px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">📚 Related Work × Innovation Map</div>
+    <h1><span class="grad">MHA→MLA Model Merging</span><br/>已有工作、技术原理与我们的创新点</h1>
+    <p class="sub">这页把已有工作与潜在创新清晰分开：已有工作提供 conversion、RoPE/NoPE 分离、KV 低秩压缩、Procrustes head alignment 等 building blocks；我们的立足点是把这些组件组织成一个 <b>conversion-aware、MLA-aware、RoPE-aware、cache-preserving</b> 的 MHA-to-MLA model merging 框架。</p>
+    <div class="chips"><span class="chip">已有：MHA/GQA→MLA conversion</span><span class="chip">已有：RoPE positional concentration</span><span class="chip">已有：BKV-PCA / CARE</span><span class="chip">创新：MLA latent alignment</span><span class="chip">创新：RoPE-aware branch-wise merging</span><span class="chip">创新：Reliability-aware pipeline</span></div>
+  </header>
+  <nav class="nav"><a href="#overview">总览</a><a href="#related">已有工作</a><a href="#principles">原理图</a><a href="#innovation">我们的创新</a><a href="#position">论文定位</a><a href="#contrib">贡献点</a></nav>
+
+  <section id="overview">
+    <div class="title"><h2>一、总览：两条已有路线，中间有一个空白</h2><p class="hint">已有 conversion 研究单模型架构迁移；已有 merging 研究同构模型融合。我们研究二者交叉处：把 MHA/GQA source 融合进 native MLA target。</p></div>
+    <div class="lane">
+      <div class="card" style="--badge:#93c5fd;--glow:rgba(96,165,250,.18)"><span class="badge">路线 A：Conversion</span><h3>MHA/GQA → MLA</h3><p>目标是把一个已有 MHA/GQA 模型转换成 MLA 架构，降低 KV cache。代表工作包括 MHA2MLA、TransMLA、CARE。</p><div class="eq">M_source^MHA → M_source^MLA</div></div>
+      <div class="arrow">→</div>
+      <div class="card" style="--badge:#86efac;--glow:rgba(52,211,153,.18)"><span class="badge">我们的空白问题</span><h3>MHA/GQA source + native MLA target</h3><p>不是只转换 source，也不是普通同构 merge，而是将 source 能力注入 target MLA，同时保留 target 的 MLA cache 与 RoPE/NoPE 机制。</p><div class="eq">M_source^MHA + M_target^MLA → M_merge^MLA</div></div>
+    </div>
+  </section>
+
+  <section id="related">
+    <div class="title"><h2>二、已有工作：哪些技术已经有人做过？</h2><p class="hint">这些内容应该放 Related Work 或 baseline，不宜作为核心原创声明。</p></div>
+    <div class="matrix">
+      <div class="head">技术点</div><div class="head">代表工作</div><div class="head">核心原理</div><div class="head">我们的使用方式</div>
+      <div class="yes">SVD / low-rank KV factorization</div><div>MHA2MLA, TransMLA baseline, CARE</div><div>把完整 K/V projection 近似为低秩 D·U，从而缓存 latent 而非完整 KV。</div><div class="role">Related Work / baseline</div>
+      <div class="yes">RoPE / NoPE 分离</div><div>TransMLA</div><div>把 positional signal 集中到 K_rope，剩余 K_nope 去掉 RoPE 后与 V 压缩。</div><div class="role">Conversion component</div>
+      <div class="yes">BKV / balanced KV factorization</div><div>TransMLA BKV-PCA</div><div>平衡 K_nope 与 V 的 norm，避免 joint PCA/SVD 被 Key 主导而损失 Value。</div><div class="role">Stronger baseline</div>
+      <div class="yes">Covariance-aware factorization</div><div>CARE</div><div>优化 activation reconstruction error，而不是只优化 weight matrix error。</div><div class="role">Stronger conversion baseline</div>
+      <div class="yes">Procrustes head alignment</div><div>MHA→GQA head alignment</div><div>在合并 heads 前用正交变换对齐 KV heads，保持功能不变但提高可合并性。</div><div class="role">Inspiration / optional pre-step</div>
+      <div class="new">MLA latent basis alignment for merging</div><div>未看到完整对应</div><div>对齐 source-derived MLA 与 target MLA 的 cKV/cQ latent basis，避免低秩坐标系错位。</div><div class="role">Our innovation</div>
+      <div class="new">RoPE-aware branch-wise MLA merging</div><div>未看到完整对应</div><div>把 NoPE content branch 和 RoPE positional branch 分开 merge；RoPE 冻结或保守处理。</div><div class="role">Our innovation</div>
+      <div class="new">Reliability-aware conversion-to-merge pipeline</div><div>未看到完整对应</div><div>用 conversion error、alignment error、RoPE mismatch 决定每层 merge 强度。</div><div class="role">Our innovation</div>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="title"><h2>三、关键原理可视化</h2><p class="hint">左边是已有 conversion 原理，右边是我们的 merging 原理。</p></div>
+    <div class="grid two">
+      <div class="diagram">
+        <svg viewBox="0 0 820 500" aria-label="conversion principles">
+          <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#67e8f9"/></marker><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+          <rect x="20" y="20" width="780" height="460" rx="28" fill="rgba(15,23,42,.66)" stroke="rgba(148,163,184,.25)"/>
+          <text x="410" y="58" text-anchor="middle" fill="#e5e7eb" font-size="22" font-weight="900">已有：MHA/GQA → MLA Conversion</text>
+          <rect x="70" y="105" width="180" height="70" rx="18" fill="rgba(96,165,250,.16)" stroke="#60a5fa"/><text x="160" y="134" fill="#dbeafe" text-anchor="middle" font-weight="800">Full / GQA K,V</text><text x="160" y="157" fill="#bfdbfe" text-anchor="middle" font-size="13">per-head KV cache</text>
+          <rect x="320" y="88" width="190" height="70" rx="18" fill="rgba(251,146,60,.16)" stroke="#fb923c"/><text x="415" y="117" fill="#ffedd5" text-anchor="middle" font-weight="800">RoPE Concentration</text><text x="415" y="140" fill="#fed7aa" text-anchor="middle" font-size="13">RoRoPE / FreqFold</text>
+          <rect x="320" y="190" width="190" height="70" rx="18" fill="rgba(52,211,153,.16)" stroke="#34d399"/><text x="415" y="219" fill="#d1fae5" text-anchor="middle" font-weight="800">BKV / CARE</text><text x="415" y="242" fill="#a7f3d0" text-anchor="middle" font-size="13">balanced / covariance-aware</text>
+          <rect x="590" y="105" width="160" height="70" rx="18" fill="rgba(167,139,250,.16)" stroke="#a78bfa"/><text x="670" y="134" fill="#ede9fe" text-anchor="middle" font-weight="800">MLA Cache</text><text x="670" y="157" fill="#ddd6fe" text-anchor="middle" font-size="13">{ cKV, kR }</text>
+          <rect x="590" y="270" width="160" height="70" rx="18" fill="rgba(167,139,250,.11)" stroke="#a78bfa"/><text x="670" y="299" fill="#ede9fe" text-anchor="middle" font-weight="800">Converted MLA</text><text x="670" y="322" fill="#ddd6fe" text-anchor="middle" font-size="13">single-model target</text>
+          <path d="M250 140 L320 123" stroke="#67e8f9" stroke-width="2.3" fill="none" marker-end="url(#a)"/><path d="M250 150 L320 225" stroke="#67e8f9" stroke-width="2.3" fill="none" marker-end="url(#a)"/><path d="M510 123 L590 140" stroke="#67e8f9" stroke-width="2.3" fill="none" marker-end="url(#a)"/><path d="M510 225 C570 235 590 250 630 270" stroke="#67e8f9" stroke-width="2.3" fill="none" marker-end="url(#a)"/><path d="M670 175 L670 270" stroke="#a78bfa" stroke-width="2.3" fill="none" marker-end="url(#a)"/>
+          <text x="410" y="390" text-anchor="middle" fill="#94a3b8" font-size="14">目标：让一个 MHA/GQA 模型变成 MLA 结构并降低 KV cache</text>
+        </svg>
+      </div>
+      <div class="diagram">
+        <svg viewBox="0 0 820 500" aria-label="our merging principles">
+          <defs><marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#86efac"/></marker><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          <rect x="20" y="20" width="780" height="460" rx="28" fill="rgba(15,23,42,.66)" stroke="rgba(148,163,184,.25)"/>
+          <text x="410" y="58" text-anchor="middle" fill="#e5e7eb" font-size="22" font-weight="900">我们的：MLA-aware Model Merging</text>
+          <rect x="70" y="95" width="190" height="75" rx="18" fill="rgba(96,165,250,.16)" stroke="#60a5fa"/><text x="165" y="125" fill="#dbeafe" text-anchor="middle" font-weight="800">Source-derived MLA</text><text x="165" y="149" fill="#bfdbfe" text-anchor="middle" font-size="13">from MHA conversion</text>
+          <rect x="70" y="250" width="190" height="75" rx="18" fill="rgba(167,139,250,.16)" stroke="#a78bfa"/><text x="165" y="280" fill="#ede9fe" text-anchor="middle" font-weight="800">Native Target MLA</text><text x="165" y="304" fill="#ddd6fe" text-anchor="middle" font-size="13">cache + RoPE preserved</text>
+          <rect x="330" y="92" width="180" height="65" rx="18" fill="rgba(34,211,238,.16)" stroke="#22d3ee"/><text x="420" y="120" fill="#cffafe" text-anchor="middle" font-weight="800">Latent Alignment</text><text x="420" y="142" fill="#a5f3fc" text-anchor="middle" font-size="13">Procrustes cKV/cQ</text>
+          <rect x="330" y="190" width="180" height="65" rx="18" fill="rgba(52,211,153,.16)" stroke="#34d399"/><text x="420" y="218" fill="#d1fae5" text-anchor="middle" font-weight="800">Branch-wise Merge</text><text x="420" y="240" fill="#a7f3d0" text-anchor="middle" font-size="13">NoPE vs RoPE</text>
+          <rect x="330" y="288" width="180" height="65" rx="18" fill="rgba(251,191,36,.16)" stroke="#fbbf24"/><text x="420" y="316" fill="#fef3c7" text-anchor="middle" font-weight="800">Reliability</text><text x="420" y="338" fill="#fde68a" text-anchor="middle" font-size="13">layer-wise λ</text>
+          <rect x="585" y="180" width="170" height="90" rx="22" fill="rgba(52,211,153,.20)" stroke="#34d399"/><text x="670" y="214" fill="#d1fae5" text-anchor="middle" font-weight="900">Merged MLA</text><text x="670" y="240" fill="#a7f3d0" text-anchor="middle" font-size="13">capability + cache</text>
+          <path d="M260 132 L330 124" stroke="#86efac" stroke-width="2.3" fill="none" marker-end="url(#b)"/><path d="M260 288 C300 270 320 240 330 222" stroke="#86efac" stroke-width="2.3" fill="none" marker-end="url(#b)"/><path d="M510 124 C560 130 585 155 620 180" stroke="#86efac" stroke-width="2.3" fill="none" marker-end="url(#b)"/><path d="M510 222 L585 222" stroke="#86efac" stroke-width="2.3" fill="none" marker-end="url(#b)"/><path d="M510 320 C570 305 600 280 635 270" stroke="#86efac" stroke-width="2.3" fill="none" marker-end="url(#b)"/>
+          <text x="410" y="410" text-anchor="middle" fill="#94a3b8" font-size="14">目标：不是单模型 conversion，而是将 source 能力稳定注入 native MLA</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="innovation">
+    <div class="title"><h2>四、我们的三个核心创新</h2><p class="hint">这些是目前未看到完整对应的部分，可作为论文的主要贡献。</p></div>
+    <div class="grid three">
+      <div class="innovation"><span class="badge" style="background:#86efac">Innovation 1</span><h3>MLA latent basis alignment for merging</h3><p>问题：MLA 的低秩分解 D·U 有坐标系不唯一性。两个 MLA 即使功能相近，cKV/cQ 的 latent basis 也可能不同，直接平均会错位。</p><div class="eq">DU = (DR)(R^{-1}U)<br>C_src R ≈ C_tgt</div><p class="mini">方案：用 calibration-only forward 收集 latent activation，再用 Procrustes 对齐 source-derived MLA 与 target MLA。</p></div>
+      <div class="innovation"><span class="badge" style="background:#67e8f9">Innovation 2</span><h3>RoPE-aware branch-wise MLA merging</h3><p>问题：MLA score 由内容分支和位置分支组成，RoPE branch 影响长上下文，不能和 NoPE branch 一样处理。</p><div class="eq">score = qC·kC + qR·kR<br>λ_KV &gt; λ_Q &gt; λ_R</div><p class="mini">方案：NoPE/content branch 作为主合并空间；RoPE branch 冻结、小比例合并或 frequency-aware 对齐。</p></div>
+      <div class="innovation"><span class="badge" style="background:#fde68a">Innovation 3</span><h3>Reliability-aware conversion-to-merge pipeline</h3><p>问题：不是每层转换质量都一样。低秩误差大、latent 对齐差或 RoPE mismatch 高的层不适合强 merge。</p><div class="eq">ρ_l = exp(-αε_conv - βε_align - γε_rope)<br>λ_l = λρ_l</div><p class="mini">方案：用 conversion error、activation alignment error、RoPE mismatch 动态决定每层合并强度。</p></div>
+    </div>
+  </section>
+
+  <section id="position">
+    <div class="title"><h2>五、论文定位：避免撞车，强调桥接</h2><p class="hint">不要声称 SVD 或 RoPE/NoPE 分离是全新；要强调“conversion-aware merging”。</p></div>
+    <div class="grid two">
+      <div class="card" style="--badge:#fb7185;--glow:rgba(251,113,133,.16)"><span class="badge">不要这样讲</span><h3>“我们首次用 SVD 把 MHA 转 MLA”</h3><p>SVD/low-rank factorization、RoPE/NoPE 分离、BKV-PCA、CARE 都已有相关工作。这样写容易被审稿人认为贡献不足。</p></div>
+      <div class="card" style="--badge:#86efac;--glow:rgba(52,211,153,.16)"><span class="badge">应该这样讲</span><h3>“我们研究 MHA-to-MLA model merging”</h3><p>已有 conversion 方法只转换单个模型；已有 merging 方法默认同构。我们桥接两者，提出 target-aware MLA-space merging 框架。</p></div>
+    </div>
+    <div class="callout" style="margin-top:18px"><b>推荐定位句：</b>Existing MHA-to-MLA methods focus on architecture conversion, while existing model merging methods assume architectural homogeneity. We bridge these two lines by proposing a conversion-aware and MLA-aware framework for merging MHA/GQA models into native MLA models.</div>
+  </section>
+
+  <section id="contrib">
+    <div class="title"><h2>六、最终贡献点组织</h2><p class="hint">可以在论文 Introduction 末尾用这四点总结。</p></div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Problem & Framework</h3><p>定义 MHA-to-MLA model merging 问题，提出 cache-preserving、conversion-aware 框架。</p></div>
+      <div class="step"><div class="num">2</div><h3>Latent Alignment</h3><p>指出 MLA latent basis mismatch，并用 calibration-only Procrustes 对齐 cKV/cQ。</p></div>
+      <div class="step"><div class="num">3</div><h3>Branch-wise Merge</h3><p>分开合并 NoPE content 和 RoPE positional branch，RoPE 保守处理。</p></div>
+      <div class="step"><div class="num">4</div><h3>Reliability-aware Merge</h3><p>根据 conversion、alignment、RoPE mismatch 误差做 layer-wise λ 控制。</p></div>
+    </div>
+    <div class="callout" style="margin-top:18px"><b>一句话版本：</b>本文不是另一个 MHA-to-MLA conversion，也不是普通 model merging，而是一个 conversion-aware、MLA-aware、RoPE-aware、cache-preserving 的 MHA-to-MLA model merging 框架。</div>
+  </section>
+  <div class="footer">Saved in /Users/sijuzheng/research/project/model_merging · Visual explanation for paper positioning and contributions.</div>
+</div>
+</body>
+</html>

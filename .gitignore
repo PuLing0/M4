@@ -1,0 +1,25 @@
+# macOS / editor noise
+.DS_Store
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local model checkpoints and downloaded datasets
+model/
+datasets/
+
+# Generated experiment artifacts
+project/**/outputs/
+
+# Large checkpoint/tensor artifacts if generated outside ignored dirs
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.tflite
+*.h5
+*.msgpack
+*.ot
